@@ -137,9 +137,9 @@ export function LeetCodeActivity() {
               LeetCode Activity
             </h2>
             <span className="hidden sm:inline text-[11px] text-zinc-500 dark:text-zinc-400">
-              Peak Rating: <span className="font-semibold text-zinc-700 dark:text-zinc-300">1596</span>
+              Peak Rating: <span className="font-semibold text-zinc-700 dark:text-zinc-300">1600</span>
               <span className="mx-1.5 text-zinc-300 dark:text-zinc-700">·</span>
-              Solved: <span className="font-semibold text-zinc-700 dark:text-zinc-300">300+</span>
+              Solved: <span className="font-semibold text-zinc-700 dark:text-zinc-300">350+</span>
             </span>
           </div>
           <a

@@ -21,24 +21,26 @@ type ExperienceData = {
 const experiences: ExperienceData[] = [
   {
     title: "Samsung PRISM",
-    role: "Research & Development Intern",
+    role: "Software Development Intern — R&D",
     dates: "Mar 2025 - Aug 2025",
     location: "Bengaluru · Hybrid",
     src: "/Experience-image/samsung.svg",
     imageFit: "contain",
     imageZoom: 0.78,
     description: `
-      Projects: Completed three machine learning projects, each involving 100K+ records, covering data collection, preparation, model development, evaluation and prediction
-      Workflows: Developed Python-based data processing workflows for business requirements by cleaning, organizing and processing datasets and applying classification and regression models
-      Evaluation: Compared Random Forest, XGBoost, CatBoost, Ridge and LightGBM using accuracy, precision, recall and RMSE to evaluate model performance across multiple use cases
-      Inference: Built, debugged and tested end-to-end ML inference workflows connecting processed data with model predictions for real-time business applications
+      Backend: Engineered backend services and REST APIs to process and analyze 100K+ records in a single workflow across 3 business use cases
+      Automation: Automated processing for use cases including loan delinquency risk analysis, reducing manual retrieval and analysis effort by about 82–85%
+      ML Pipelines: Developed data validation, feature transformation and ML inference pipelines connecting backend services with models and external APIs
+      Reliability: Implemented API endpoints, batch pipelines, health checks and automated verification, and debugged across application, data, inference and deployment layers
+      DevOps: Containerized services with Docker and automated CI/CD using GitHub Actions with build and model-validation checks
+      Teamwork: Took ownership of key engineering components within a 4-member R&D team
     `,
-    tech: ["Python", "Machine Learning", "Classification", "Regression", "XGBoost", "CatBoost", "Random Forest", "LightGBM", "Ridge", "Data Processing"],
+    tech: ["Python", "REST APIs", "Docker", "GitHub Actions", "CI/CD", "Machine Learning", "Pandas", "NumPy"],
     metrics: [
       { label: "Records", value: "100K+" },
-      { label: "ML Projects", value: "3" },
-      { label: "Models Evaluated", value: "5+" },
-      { label: "Term", value: "Mar–Aug 2025" },
+      { label: "Use Cases", value: "3" },
+      { label: "Effort Saved", value: "82–85%" },
+      { label: "Team", value: "4" },
     ],
   },
 ];

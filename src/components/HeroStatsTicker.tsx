@@ -5,9 +5,9 @@ import { AnimatePresence, motion } from "framer-motion";
 
 const stats = [
   { value: "100K+", label: "Records" },
-  { value: "3", label: "ML Projects" },
-  { value: "300+", label: "DSA Problems" },
-  { value: "1596", label: "LeetCode Rating" },
+  { value: "3", label: "Business Use Cases" },
+  { value: "350+", label: "DSA Problems" },
+  { value: "1600", label: "LeetCode Rating" },
 ];
 
 export function HeroStatsTicker() {

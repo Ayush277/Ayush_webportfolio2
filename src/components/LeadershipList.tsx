@@ -13,23 +13,23 @@ type Item = {
 const items: Item[] = [
   {
     icon: Trophy,
-    title: "2× Hackathon Winner · Flipkart GRiD 8.0 Finalist",
+    title: "2× National Hackathon Winner · Flipkart GRiD 8.0 Finalist",
     description:
-      "Won 2 national hackathons, including 1st Place at IntelliHack SRM and AIR 3 at the BITS Hyderabad All India Hackathon. Also Top 50 at Smart India Hackathon 2024–25 and SDE Finalist at Flipkart GRiD 8.0.",
-    tags: ["1st · IntelliHack SRM", "AIR 3 · BITS Hyderabad", "Top 50 · SIH 2024–25", "Finalist · Flipkart GRiD 8.0"],
+      "Won 2 national hackathons, including 1st Place at IntelliHack SRM and AIR 3 at the BITS Hyderabad All India Hackathon. Also Top 50 twice at Smart India Hackathon and SDE Finalist at Flipkart GRiD 8.0.",
+    tags: ["1st · IntelliHack SRM", "AIR 3 · BITS Hyderabad", "Top 50 · SIH 2×", "Finalist · Flipkart GRiD 8.0"],
   },
   {
     icon: Code2,
     title: "Competitive Programming",
     description:
-      "Achieved a peak LeetCode Contest Rating of 1596 and solved 300+ DSA problems across LeetCode, GeeksforGeeks and Codeforces.",
-    tags: ["1596 peak rating", "300+ solved"],
+      "Achieved a peak LeetCode Contest Rating of 1600 and solved 350+ DSA problems, including 100+ on GeeksforGeeks, with more across LeetCode and Codeforces.",
+    tags: ["1600 peak rating", "350+ solved"],
   },
   {
     icon: FileText,
     title: "Research — Plant Stress Prediction",
     description:
-      "Co-authored “Plant Stress Prediction using Residual BiLSTM with Temporal Attention and SHAP-Based Explainability AI”, accepted for presentation at CEEE 2026.",
+      "Co-authored “Plant Stress Prediction using Residual BiLSTM with Temporal Attention and SHAP-Based Explainability AI”, accepted for presentation at CEEE 2026. Selected for open research review in 2026, reviewing 3 research papers associated with IIT Delhi and IIT Madras.",
     tags: ["CEEE 2026 · Paper #620", "91.98% accuracy", "92.82% macro F1"],
   },
   {
@@ -41,7 +41,7 @@ const items: Item[] = [
   {
     icon: Globe,
     title: "Google Developer Groups Lead — 2024–25",
-    description: "Drove technical events and developer activities.",
+    description: "Led technical initiatives, developer events and community activities.",
     tags: ["GDG Lead", "2024–25"],
   },
   {

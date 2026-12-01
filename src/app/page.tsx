@@ -32,6 +32,8 @@ const skills = [
   { name: "Express.js", icon: "express", color: "a1a1aa" },
   { name: "FastAPI", icon: "fastapi" },
   { name: "Next.js", icon: "nextdotjs", color: "a1a1aa" },
+  { name: "Swift", icon: "swift" },
+  { name: "WebRTC", icon: "webrtc", color: "a1a1aa" },
   // Databases
   { name: "PostgreSQL", icon: "postgresql" },
   { name: "MongoDB", icon: "mongodb" },
@@ -41,6 +43,7 @@ const skills = [
   { name: "Docker", icon: "docker" },
   { name: "Terraform", icon: "terraform" },
   { name: "Jenkins", icon: "jenkins" },
+  { name: "GitHub Actions", icon: "githubactions" },
   // Tools & Practices
   { name: "Git", icon: "git" },
   { name: "GitHub", icon: "github", color: "a1a1aa" },
@@ -499,7 +502,7 @@ export default function Home() {
                 Bachelor of Technology in Computer Science and Engineering
               </p>
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1 text-[13px] text-zinc-500 dark:text-zinc-400">
-                <span>2023 – 2027</span>
+                <span>Jul 2023 – Apr 2027</span>
                 <span className="text-zinc-300 dark:text-zinc-700">·</span>
                 <span>CGPA: 9.01 / 10</span>
               </div>

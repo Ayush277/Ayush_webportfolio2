@@ -27,6 +27,9 @@ import {
   SiCss,
   SiJavascript,
   SiJson,
+  SiSwift,
+  SiSqlite,
+  SiWebrtc,
 } from "react-icons/si";
 
 export type TechIcon = ComponentType<{ className?: string }>;
@@ -34,7 +37,8 @@ export type TechKey =
   | "next" | "ts" | "react" | "node" | "tailwind" | "fastapi" | "redis" | "celery"
   | "python" | "flask" | "sklearn" | "onnx" | "vercel" | "jupyter"
   | "spring" | "java" | "gradle" | "postgres" | "wxt" | "chrome" | "huggingface"
-  | "docker" | "gemini" | "html5" | "css3" | "javascript" | "json";
+  | "docker" | "gemini" | "html5" | "css3" | "javascript" | "json"
+  | "swift" | "sqlite" | "webrtc";
 
 export type TechItem = TechKey | { label: string; tooltip?: string; };
 
@@ -66,6 +70,7 @@ export const iconMap: Record<TechKey, TechIcon> = {
   gradle: SiGradle, postgres: SiPostgresql, wxt: SiWxt, chrome: SiGooglechrome,
   huggingface: SiHuggingface, docker: SiDocker, gemini: SiGooglegemini,
   html5: SiHtml5, css3: SiCss, javascript: SiJavascript, json: SiJson,
+  swift: SiSwift, sqlite: SiSqlite, webrtc: SiWebrtc,
 };
 
 export const techColors: Record<TechKey, string> = {
@@ -96,6 +101,9 @@ export const techColors: Record<TechKey, string> = {
   css3: "text-[#1572B6]",
   javascript: "text-[#F7DF1E]",
   json: "text-zinc-900 dark:text-white",
+  swift: "text-[#F05138]",
+  sqlite: "text-[#0F80CC] dark:text-[#44A8E0]",
+  webrtc: "text-zinc-800 dark:text-zinc-200",
 };
 
 export const techNames: Record<TechKey, string> = {
@@ -106,17 +114,32 @@ export const techNames: Record<TechKey, string> = {
   gradle: "Gradle", postgres: "PostgreSQL", wxt: "WXT", chrome: "Chrome Extension (MV3)",
   huggingface: "transformers.js", docker: "Docker", gemini: "Gemini API",
   html5: "HTML5", css3: "CSS3", javascript: "JavaScript", json: "JSON",
+  swift: "Swift", sqlite: "SQLite", webrtc: "WebRTC",
 };
 
 export const projectsData: Project[] = [
+  {
+    slug: "chitter",
+    title: "Chitter",
+    imageTitle: "Real-Time Speech Translation & Meeting Intelligence",
+    src: "/projects/chitter-site.png",
+    video: "",
+    description: "Real-time speech translation and meeting notes for macOS and Chrome, with live subtitles. 1.4–2.0s translation latency on tested samples, 58 Swift tests and 16 browser checks.",
+    tech: ["swift", "javascript", "webrtc", "sqlite", "chrome", { label: "Core Audio", tooltip: "Core Audio" }, { label: "WhisperKit", tooltip: "WhisperKit speech recognition" }],
+    github: "https://github.com/Ayush277/chitter",
+    live: "https://chitter-five.vercel.app",
+    docs: "https://github.com/Ayush277/chitter/tree/main/docs",
+    status: "live",
+    hasPin: true,
+  },
   {
     slug: "coverflow",
     title: "CoverFlow",
     imageTitle: "AI-Powered Card Benefit Activation Engine",
     src: "/projects/coverflow-site.png",
     video: "",
-    description: "AI-powered card benefit activation platform that monitors card transactions in real time, identifies qualifying protection benefits, and streamlines insurance claim processing end to end. REST API workflows handle benefit eligibility, transaction data and claim generation, while an OCR + LLM pipeline converts unstructured receipts into structured claim data — with real-time notifications through approval.",
-    tech: ["react", "node", "postgres", "redis", "docker", { label: "AWS", tooltip: "Amazon Web Services" }, "gemini", { label: "OCR", tooltip: "Optical Character Recognition" }],
+    description: "Finds eligible card purchase benefits and tracks claims. AI receipt extraction cuts processing from about 20–25 minutes to 2–3 per receipt, across 3 user roles.",
+    tech: ["next", "node", "postgres", "redis", "docker", { label: "AWS", tooltip: "Amazon Web Services" }, "gemini", { label: "OCR", tooltip: "Optical Character Recognition" }],
     github: "https://github.com/Ayush277/coverflow",
     live: "https://coverflow-web-rose.vercel.app/",
     docs: "",
@@ -162,9 +185,9 @@ export const projectsData: Project[] = [
     video: "",
     description: "A personal always-on agent that monitors company career portals, discovers matching jobs across the indexed job market and semantically matches them against your filters — then emails you new openings, deduplicated, with the reason each one matched.",
     tech: ["next", "ts", "fastapi", "celery", "postgres", "redis"],
-    github: "https://github.com/Ayush277/Looper",
+    github: "",
     live: "",
-    docs: "https://github.com/Ayush277/Looper/blob/main/docs/00-INDEX.md",
+    docs: "",
     status: "live",
     backgroundImage: "/projects/looper-discovery.png",
     hasPin: false,
