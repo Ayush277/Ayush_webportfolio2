@@ -18,9 +18,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Ayush Kumar",
+  metadataBase: new URL("https://ayushkdev.vercel.app"),
+  title: "Ayush Kumar | Software Engineer",
   description:
-    "Full stack developer building clean, modern websites and apps with a focus on design, functionality, and attention to detail.",
+    "Software engineer working on AI/ML and full-stack products. Builder of Crate and Chitter, Samsung PRISM R&D intern, 2x hackathon winner.",
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
@@ -29,10 +30,16 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-icon.png", type: "image/png", sizes: "180x180" }],
   },
   openGraph: {
-    title: "Ayush Kumar",
+    title: "Ayush Kumar | Software Engineer",
     description:
-      "Full stack developer building clean, modern websites and apps.",
+      "AI/ML and full-stack engineer. Builder of Crate and Chitter, Samsung PRISM R&D intern, 2x hackathon winner.",
     type: "website",
+    url: "/",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Ayush Kumar | Software Engineer",
+    description: "AI/ML and full-stack engineer. Builder of Crate and Chitter.",
   },
 };
 

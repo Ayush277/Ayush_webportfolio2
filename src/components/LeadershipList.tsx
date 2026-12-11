@@ -1,13 +1,14 @@
 "use client";
 
 import React from "react";
-import { Trophy, Users, FileText, Code2, Briefcase, Globe } from "lucide-react";
+import { Trophy, Users, FileText, Code2, Briefcase, Globe, GitPullRequest } from "lucide-react";
 
 type Item = {
   icon: React.ComponentType<{ className?: string }>;
   title: string;
   description: string;
   tags: string[];
+  href?: string;
 };
 
 const items: Item[] = [
@@ -17,6 +18,14 @@ const items: Item[] = [
     description:
       "Won 2 national hackathons, including 1st Place at IntelliHack SRM and AIR 3 at the BITS Hyderabad All India Hackathon. Also Top 50 twice at Smart India Hackathon and SDE Finalist at Flipkart GRiD 8.0.",
     tags: ["1st · IntelliHack SRM", "AIR 3 · BITS Hyderabad", "Top 50 · SIH 2×", "Finalist · Flipkart GRiD 8.0"],
+  },
+  {
+    icon: GitPullRequest,
+    title: "Open-Source Contributor · Clipy, Mozark Optics, NocoDB",
+    description:
+      "Awarded a Clipy Open-Source Contributor certificate for 7 merged pull requests to clipy-recorder/clipy (desktop fixes, Nov 2026). Two fixes merged into Mozark's Optics test-automation framework, with more in review, and 6 pull requests open on NocoDB.",
+    tags: ["Clipy · 7 merged PRs", "Mozark Optics · 2 merged", "NocoDB · 6 open", "Credential CLIPY-OSS-613"],
+    href: "https://clipy.online/contributors/Ayush277",
   },
   {
     icon: Code2,
@@ -95,6 +104,16 @@ export function LeadershipList() {
               <div className="flex flex-col gap-2 min-w-0">
                 <h3 className="text-[14px] md:text-[15px] font-bold text-zinc-900 dark:text-zinc-100">
                   {item.title}
+                  {item.href && (
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="ml-2 text-[12px] font-medium text-zinc-500 underline-offset-2 hover:text-zinc-900 hover:underline dark:text-zinc-400 dark:hover:text-zinc-100"
+                    >
+                      Certificate ↗
+                    </a>
+                  )}
                 </h3>
                 <p className="text-[13px] text-zinc-500 dark:text-zinc-400 leading-relaxed">
                   {item.description}

@@ -52,6 +52,8 @@ export interface Project {
   src: string;
   lightModeSrc?: string;
   video: string;
+  /** One or two lines shown on project cards. */
+  summary: string;
   description: string;
   tech: TechItem[];
   github: string;
@@ -126,6 +128,7 @@ export const projectsData: Project[] = [
     imageTitle: "Every File in One Local-First Workspace",
     src: "/projects/crate-site.png",
     video: "",
+    summary: "Open and edit PDFs, spreadsheets, documents and slides in one local-first workspace. Free, no account, files never leave your device.",
     description: "Open and edit PDFs, spreadsheets, documents, slides and data files in one calm workspace, on the web and macOS. Free, no account, works offline, and your files never leave your device.",
     tech: ["next", "ts", "react", "tauri", "sqlite", "tailwind"],
     github: "https://github.com/Ayush277/crate",
@@ -140,6 +143,7 @@ export const projectsData: Project[] = [
     imageTitle: "Real-Time Speech Translation & Meeting Intelligence",
     src: "/projects/chitter-cover.png",
     video: "",
+    summary: "Live subtitles, voice-over and AI meeting notes for calls, on macOS and Chrome. No bot joins, nothing is uploaded by default.",
     description: "Free, local-first live subtitles, voice-over and AI meeting notes for your calls, with no bot joining. 1.4–2.0s translation latency on tested samples, 58 Swift tests and 16 browser checks.",
     tech: ["swift", "javascript", "webrtc", "sqlite", "chrome", { label: "Core Audio", tooltip: "Core Audio" }, { label: "WhisperKit", tooltip: "WhisperKit speech recognition" }],
     github: "https://github.com/Ayush277/chitter",
@@ -154,6 +158,7 @@ export const projectsData: Project[] = [
     imageTitle: "AI-Powered Card Benefit Activation Engine",
     src: "/projects/coverflow-site.png",
     video: "",
+    summary: "Finds eligible card purchase benefits and tracks claims. AI receipt extraction cuts processing from ~20 minutes to 2–3.",
     description: "Finds eligible card purchase benefits and tracks claims. AI receipt extraction cuts processing from about 20–25 minutes to 2–3 per receipt, across 3 user roles.",
     tech: ["next", "node", "postgres", "redis", "docker", { label: "AWS", tooltip: "Amazon Web Services" }, "gemini", { label: "OCR", tooltip: "Optical Character Recognition" }],
     github: "https://github.com/Ayush277/coverflow",
@@ -169,6 +174,7 @@ export const projectsData: Project[] = [
     imageTitle: "Decision Intelligence System",
     src: "/projects/samsung-site.png",
     video: "",
+    summary: "Forecasting, risk assessment and dashboards over 100K+ records, served through sub-200ms REST APIs.",
     description: "Unified business analytics platform combining forecasting, risk assessment, interactive dashboards and AI-powered recommendations across 100K+ business records. Sub-200ms REST API and JSON-driven workflows power automated reporting and interactive dashboard views, turning raw data into clear, actionable visualizations.",
     tech: ["html5", "css3", "javascript", { label: "REST APIs", tooltip: "REST APIs" }, "json", "python", { label: "Machine Learning", tooltip: "Machine Learning" }, { label: "LLMs", tooltip: "Large Language Models" }],
     github: "https://github.com/Ayush277/Samsung-Dashboard-worklet-8",
@@ -184,6 +190,7 @@ export const projectsData: Project[] = [
     imageTitle: "Your Digital Companion",
     src: "/projects/nomi-landing.png",
     video: "",
+    summary: "A local-first AI companion beside your browser that remembers your day, with on-device inference and encrypted storage.",
     description: "An AI companion that lives beside your browser — a floating glass avatar that learns your habits, builds a daily memory of your work and answers questions like \"when did I last study graphs?\". Local-first: on-device inference with transformers.js, encrypted storage, no cloud recording.",
     tech: ["ts", "react", "wxt", "chrome", "huggingface"],
     github: "https://github.com/Ayush277/nomi",
@@ -194,26 +201,12 @@ export const projectsData: Project[] = [
     hasPin: true,
   },
   {
-    slug: "loopjob",
-    title: "LoopJob",
-    imageTitle: "Never Miss Another Opening",
-    src: "/projects/looper.png",
-    video: "",
-    description: "A personal always-on agent that monitors company career portals, discovers matching jobs across the indexed job market and semantically matches them against your filters — then emails you new openings, deduplicated, with the reason each one matched.",
-    tech: ["next", "ts", "fastapi", "celery", "postgres", "redis"],
-    github: "",
-    live: "",
-    docs: "",
-    status: "live",
-    backgroundImage: "/projects/looper-discovery.png",
-    hasPin: false,
-  },
-  {
     slug: "rate-limiter",
     title: "Rate Limiter",
     imageTitle: "Distributed API Rate Limiting",
     src: "/projects/rate-limiter.png",
     video: "",
+    summary: "Distributed API rate limiting on Spring Boot and Redis, with token-bucket and sliding-window strategies.",
     description: "Distributed API rate-limiting service on Spring Boot 4 and Redis — token-bucket and sliding-window strategies backed by atomic Redis operations, so limits stay consistent across service instances.",
     tech: ["java", "spring", "redis", "gradle"],
     github: "https://github.com/Ayush277/Rate-Limiter",

@@ -3,9 +3,10 @@
 import { useState, useEffect } from "react";
 import { useTheme } from "next-themes";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { X } from "lucide-react";
+import { X, ExternalLink, BookOpen } from "lucide-react";
+import { SiGithub } from "react-icons/si";
 
 import {
   type TechIcon,
@@ -38,9 +39,7 @@ export const ProjectCard = ({
   setActiveVideo: (v: string) => void;
   isPriority?: boolean;
 }) => {
-  const [hoveredTech, setHoveredTech] = useState<string | null>(null);
   const { resolvedTheme } = useTheme();
-  const router = useRouter();
 
   const imageSrc = resolvedTheme === "light" && project.lightModeSrc ? project.lightModeSrc : project.src;
 
@@ -48,13 +47,12 @@ export const ProjectCard = ({
   const statusLabel = project.status === "planned" ? "Planned" : project.status === "building" ? "Building" : "Live";
 
   return (
-    <div
-      className="flex flex-col group cursor-pointer"
-      onClick={() => router.push(`/projects/${project.slug}`)}
-    >
+    <div className="group flex flex-col">
       {/* Outer Wrapper exactly like screenshot */}
-      <motion.div
-        className="relative w-full aspect-[1.25] rounded-xl border border-black/5 dark:border-white/5 bg-zinc-50/80 dark:bg-[#09090b]/80 shadow-sm p-3.5 pb-0 flex flex-col overflow-hidden transition-all duration-300 hover:shadow-md hover:border-black/10 dark:hover:border-white/10 sm:aspect-[1.4] sm:p-4 sm:pb-0"
+      <Link
+        href={`/projects/${project.slug}`}
+        aria-label={`${project.title} details`}
+        className="relative block w-full aspect-[1.25] rounded-xl border border-black/5 dark:border-white/5 bg-zinc-50/80 dark:bg-[#09090b]/80 shadow-sm p-3.5 pb-0 flex flex-col overflow-hidden transition-all duration-300 hover:shadow-md hover:border-black/10 dark:hover:border-white/10 sm:aspect-[1.4] sm:p-4 sm:pb-0"
       >
         <div className="flex items-center justify-end z-10 min-h-[24px]">
           {project.hasPin && (
@@ -107,79 +105,71 @@ export const ProjectCard = ({
             )}
           </div>
         </div>
-      </motion.div>
+      </Link>
 
-      {/* Content Area directly below the wrapper */}
-      <div className="mt-4 flex flex-col px-0.5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-0">
-          <h3 className="text-[15px] font-bold text-zinc-900 dark:text-zinc-100 leading-tight">{project.title}</h3>
-
-          <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-full border border-zinc-200/50 dark:border-zinc-800/50 bg-white dark:bg-zinc-900/50 w-fit shrink-0">
-            <div className={`w-1.5 h-1.5 rounded-full ${statusColor}`} />
+      {/* Content area: summary, stack and links */}
+      <div className="mt-4 flex flex-1 flex-col px-0.5">
+        <div className="flex items-center justify-between gap-3">
+          <h3 className="text-[15px] font-bold leading-tight text-zinc-900 dark:text-zinc-100">{project.title}</h3>
+          <div className="flex w-fit shrink-0 items-center gap-1.5 rounded-full border border-zinc-200/50 bg-white px-2 py-0.5 dark:border-zinc-800/50 dark:bg-zinc-900/50">
+            <div className={`h-1.5 w-1.5 rounded-full ${statusColor}`} />
             <span className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">{statusLabel}</span>
           </div>
         </div>
+        <p className="mt-0.5 text-[12px] font-medium text-zinc-400 dark:text-zinc-500">{project.imageTitle}</p>
 
-        <p className="mt-2 sm:mt-1.5 text-[13px] text-zinc-500 dark:text-zinc-400 leading-relaxed pr-2">
-          {project.description}
-        </p>
+        <p className="mt-2 text-[13px] leading-relaxed text-zinc-500 dark:text-zinc-400">{project.summary}</p>
 
-        <div className="flex items-center justify-between gap-3 mt-3">
-          <div className="flex gap-2 flex-wrap">
-            {project.tech.map((item) => {
-              const key = typeof item === "string" ? item : item.label;
-              const isIconItem = typeof item === "string";
-              const tooltipText = isIconItem ? techNames[item] : item.tooltip || item.label;
-              const uniqueId = `${project.title}-${key}`;
+        {/* Tech stack: icon + name chips */}
+        <ul className="mt-3 flex flex-wrap gap-1.5" aria-label={`${project.title} tech stack`}>
+          {project.tech.map((item) => {
+            const isIconItem = typeof item === "string";
+            const label = isIconItem ? techNames[item] : item.label;
+            const Icon = isIconItem ? iconMap[item] : null;
+            return (
+              <li
+                key={label}
+                className="flex items-center gap-1 rounded-[5px] border border-black/10 bg-zinc-50 px-1.5 py-0.5 text-[10.5px] font-medium leading-none text-zinc-600 dark:border-white/10 dark:bg-white/[0.03] dark:text-zinc-400"
+              >
+                {Icon && <Icon className={`size-3 ${techColors[item as TechKey]}`} />}
+                {label}
+              </li>
+            );
+          })}
+        </ul>
 
-              return (
-                <div
-                  key={key}
-                  className="relative"
-                  onMouseEnter={() => setHoveredTech(uniqueId)}
-                  onMouseLeave={() => setHoveredTech(null)}
-                >
-                  {isIconItem ? (
-                    (() => {
-                      const TechIcon = iconMap[item];
-                      return <TechIcon className={`w-4 h-4 md:w-3.5 md:h-3.5 opacity-80 hover:opacity-100 transition-opacity ${techColors[item]}`} />;
-                    })()
-                  ) : (
-                    <span className="px-1.5 py-0.5 rounded border border-black/30 dark:border-white/[0.15] text-[9px] text-zinc-500 dark:text-zinc-400 leading-none">
-                      {item.label}
-                    </span>
-                  )}
-                  <AnimatePresence>
-                    {hoveredTech === uniqueId && (
-                      <motion.div
-                        initial={{ opacity: 0, y: 5 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: 5 }}
-                        className="absolute -top-7 left-1/2 -translate-x-1/2 z-50 pointer-events-none"
-                      >
-                        <div className="bg-zinc-800 dark:bg-zinc-100 text-zinc-100 dark:text-zinc-900 text-[10px] px-2 py-0.5 rounded shadow-xl whitespace-nowrap">
-                          {tooltipText}
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              );
-            })}
-          </div>
-
-          <div className="flex shrink-0 items-center gap-1 text-[11px] font-medium text-zinc-500 transition-colors cursor-pointer group-hover:text-zinc-800 dark:group-hover:text-zinc-200 sm:text-[12px]" onClick={(e) => { e.stopPropagation(); if (project.live) window.open(project.live, "_blank"); else if (project.github) window.open(project.github, "_blank"); }}>
-            View Project
-            <svg viewBox="0 0 24 24" className="w-3 h-3" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-              <line x1="7" y1="17" x2="17" y2="7"></line>
-              <polyline points="7 7 17 7 17 17"></polyline>
-            </svg>
-          </div>
+        {/* Links: always visible, one clear target each */}
+        <div className="mt-auto flex flex-wrap items-center gap-1.5 pt-4">
+          {project.live && <ProjectLink href={project.live} label="Live" kind="live" />}
+          {project.github && <ProjectLink href={project.github} label="Code" kind="code" />}
+          {project.docs && <ProjectLink href={project.docs} label="Docs" kind="docs" />}
+          <Link
+            href={`/projects/${project.slug}`}
+            className="ml-auto text-[12px] font-medium text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+          >
+            Details →
+          </Link>
         </div>
       </div>
     </div>
   );
 };
+
+function ProjectLink({ href, label, kind }: { href: string; label: string; kind: "live" | "code" | "docs" }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="flex h-7 items-center gap-1.5 rounded-[6px] border border-black/10 bg-white px-2.5 text-[12px] font-medium text-zinc-700 transition-colors hover:border-black/20 hover:bg-zinc-50 dark:border-white/10 dark:bg-[#0c0c0e] dark:text-zinc-300 dark:hover:border-white/20 dark:hover:bg-[#151518]"
+    >
+      {kind === "live" && <ExternalLink className="size-3" />}
+      {kind === "code" && <SiGithub className="size-3" />}
+      {kind === "docs" && <BookOpen className="size-3" />}
+      {label}
+    </a>
+  );
+}
 
 export function ProjectsGrid() {
   const [activeVideo, setActiveVideo] = useState<string | null>(null);
