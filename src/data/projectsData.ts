@@ -30,6 +30,7 @@ import {
   SiSwift,
   SiSqlite,
   SiWebrtc,
+  SiTauri,
 } from "react-icons/si";
 
 export type TechIcon = ComponentType<{ className?: string }>;
@@ -38,7 +39,7 @@ export type TechKey =
   | "python" | "flask" | "sklearn" | "onnx" | "vercel" | "jupyter"
   | "spring" | "java" | "gradle" | "postgres" | "wxt" | "chrome" | "huggingface"
   | "docker" | "gemini" | "html5" | "css3" | "javascript" | "json"
-  | "swift" | "sqlite" | "webrtc";
+  | "swift" | "sqlite" | "webrtc" | "tauri";
 
 export type TechItem = TechKey | { label: string; tooltip?: string; };
 
@@ -70,7 +71,7 @@ export const iconMap: Record<TechKey, TechIcon> = {
   gradle: SiGradle, postgres: SiPostgresql, wxt: SiWxt, chrome: SiGooglechrome,
   huggingface: SiHuggingface, docker: SiDocker, gemini: SiGooglegemini,
   html5: SiHtml5, css3: SiCss, javascript: SiJavascript, json: SiJson,
-  swift: SiSwift, sqlite: SiSqlite, webrtc: SiWebrtc,
+  swift: SiSwift, sqlite: SiSqlite, webrtc: SiWebrtc, tauri: SiTauri,
 };
 
 export const techColors: Record<TechKey, string> = {
@@ -104,6 +105,7 @@ export const techColors: Record<TechKey, string> = {
   swift: "text-[#F05138]",
   sqlite: "text-[#0F80CC] dark:text-[#44A8E0]",
   webrtc: "text-zinc-800 dark:text-zinc-200",
+  tauri: "text-[#C98A00] dark:text-[#FFC131]",
 };
 
 export const techNames: Record<TechKey, string> = {
@@ -114,17 +116,31 @@ export const techNames: Record<TechKey, string> = {
   gradle: "Gradle", postgres: "PostgreSQL", wxt: "WXT", chrome: "Chrome Extension (MV3)",
   huggingface: "transformers.js", docker: "Docker", gemini: "Gemini API",
   html5: "HTML5", css3: "CSS3", javascript: "JavaScript", json: "JSON",
-  swift: "Swift", sqlite: "SQLite", webrtc: "WebRTC",
+  swift: "Swift", sqlite: "SQLite", webrtc: "WebRTC", tauri: "Tauri",
 };
 
 export const projectsData: Project[] = [
   {
+    slug: "crate",
+    title: "Crate",
+    imageTitle: "Every File in One Local-First Workspace",
+    src: "/projects/crate-site.png",
+    video: "",
+    description: "Open and edit PDFs, spreadsheets, documents, slides and data files in one calm workspace, on the web and macOS. Free, no account, works offline, and your files never leave your device.",
+    tech: ["next", "ts", "react", "tauri", "sqlite", "tailwind"],
+    github: "https://github.com/Ayush277/crate",
+    live: "https://crate-eight-phi.vercel.app",
+    docs: "https://github.com/Ayush277/crate/tree/main/docs",
+    status: "live",
+    hasPin: true,
+  },
+  {
     slug: "chitter",
     title: "Chitter",
     imageTitle: "Real-Time Speech Translation & Meeting Intelligence",
-    src: "/projects/chitter-site.png",
+    src: "/projects/chitter-cover.png",
     video: "",
-    description: "Real-time speech translation and meeting notes for macOS and Chrome, with live subtitles. 1.4–2.0s translation latency on tested samples, 58 Swift tests and 16 browser checks.",
+    description: "Free, local-first live subtitles, voice-over and AI meeting notes for your calls, with no bot joining. 1.4–2.0s translation latency on tested samples, 58 Swift tests and 16 browser checks.",
     tech: ["swift", "javascript", "webrtc", "sqlite", "chrome", { label: "Core Audio", tooltip: "Core Audio" }, { label: "WhisperKit", tooltip: "WhisperKit speech recognition" }],
     github: "https://github.com/Ayush277/chitter",
     live: "https://chitter-five.vercel.app",

@@ -14,6 +14,7 @@ import SoftPillButton from "@/components/pixel-perfect/soft-pill-button";
 import SocialHoverCard from "@/components/pixel-perfect/social-hover-card";
 import { BannerParticles } from "@/components/BannerParticles";
 import { HeroStatsTicker } from "@/components/HeroStatsTicker";
+import { CrateSpotlight } from "@/components/CrateSpotlight";
 import { FileText, Cloud, Mail } from "lucide-react";
 import { SiGithub, SiLeetcode } from "react-icons/si";
 import Image from "next/image";
@@ -155,6 +156,8 @@ export default function Home() {
 
         {/* Quick-profile stats */}
         <HeroStatsTicker />
+
+        <CrateSpotlight />
 
         {/* Freelance availability */}
         <div className="mt-4 rounded-lg border border-black/10 bg-zinc-50/80 px-3.5 py-3 dark:border-white/10 dark:bg-[#09090b]/80">

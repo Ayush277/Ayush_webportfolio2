@@ -1,0 +1,27 @@
+.flake {
+  position: absolute;
+  top: -8px;
+  border-radius: 9999px;
+  animation: fall linear infinite;
+}
+.twinkle {
+  animation: twinkle 1.6s ease-in-out infinite;
+}
+@keyframes fall {
+  to {
+    transform: translate3d(24px, calc(100vh + 16px), 0);
+  }
+}
+@keyframes twinkle {
+  50% {
+    opacity: 0.55;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flake {
+    display: none;
+  }
+  .twinkle {
+    animation: none;
+  }
+}

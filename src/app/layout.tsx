@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
+import { HolidayTheme } from "@/holiday/HolidayTheme";
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 
@@ -55,6 +56,8 @@ export default function RootLayout({
         >
           <SmoothScrollProvider />
           {children}
+          {/* Seasonal decorations. To remove: set HOLIDAY_THEME to "off" in src/holiday/config.ts */}
+          <HolidayTheme />
         </ThemeProvider>
         <Analytics />
         <SpeedInsights />
