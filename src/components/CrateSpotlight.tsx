@@ -1,7 +1,7 @@
 import React from "react";
 import { ArrowUpRight } from "lucide-react";
 
-const CRATE_APP = "https://crate-eight-phi.vercel.app/app/";
+const CRATE_APP = "https://cratefiles.vercel.app/";
 
 // Hero highlight for Crate. The logo is the project's own self-animating SVG.
 export function CrateSpotlight() {
@@ -19,7 +19,7 @@ export function CrateSpotlight() {
           Crate: all your files in one place
         </span>
         <span className="block text-[12px] text-zinc-500 dark:text-zinc-400">
-          Free for all · no account · files stay on your device
+          Free · in your browser or as a Mac app · files stay on your device
         </span>
       </span>
       <span className="flex shrink-0 items-center gap-1 rounded-[6px] bg-[#2747D9] px-2.5 py-1.5 text-[12px] font-medium text-white transition-colors group-hover:bg-[#3D5CFF]">
