@@ -1,144 +1,34 @@
 "use client";
 
-import { useEffect, useState, useRef, useCallback } from "react";
+import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
+
+type FilterType = "merged" | "open" | "closed";
 
 interface PR {
   id: number;
   title: string;
   url: string;
-  repository: {
-    nameWithOwner: string;
-  };
-  state: string;
-  createdAt: string;
-  mergedAt?: string;
-  closedAt?: string;
+  repo: string;
+  state: FilterType;
 }
 
-type SearchEdge = {
-  node: PR;
-};
-
-type GitHubSearchResponse = {
-  data?: {
-    search?: {
-      edges?: Array<SearchEdge | null>;
-    };
-  };
-  message?: string;
-  error?: unknown;
-};
-
-type FilterType = "merged" | "open" | "closed";
-
-const SEARCH_QUERIES: Record<FilterType, string> = {
-  merged: "author:Ayush277 type:pr is:merged",
-  open: "author:Ayush277 type:pr is:open",
-  closed: "author:Ayush277 type:pr is:closed is:unmerged",
-};
-
-function buildGraphQLQuery(searchQuery: string) {
-  return `query {
-    search(query: "${searchQuery}", type: ISSUE, first: 100) {
-      edges {
-        node {
-          ... on PullRequest {
-            id
-            title
-            url
-            repository {
-              nameWithOwner
-            }
-            state
-            createdAt
-            mergedAt
-            closedAt
-          }
-        }
-      }
-    }
-  }`;
-}
+const GITHUB_PRS_URL = "https://github.com/pulls?q=author%3AAyush277+type%3Apr";
 
 export function OpenSourceContributions({ isFullPage = false }: { isFullPage?: boolean }) {
-  const [prsByType, setPrsByType] = useState<Record<FilterType, PR[]>>({
-    merged: [],
-    open: [],
-    closed: [],
-  });
-  const [loadedTypes, setLoadedTypes] = useState<Set<FilterType>>(new Set());
+  // null = still loading; "error" = the list could not be fetched
+  const [prs, setPrs] = useState<PR[] | "error" | null>(null);
   const [filterType, setFilterType] = useState<FilterType>("merged");
-  const [closedPRIds] = useState<Set<number>>(new Set());
   const [isTransitioning, setIsTransitioning] = useState(false);
 
   const initialCount = 4;
-  const fetchedRef = useRef(false);
 
-  const fetchPRsForType = useCallback(async (type: FilterType) => {
-    const cacheKey = `github_prs_${type}`;
-    const cachedData = typeof window !== 'undefined' ? localStorage.getItem(cacheKey) : null;
-
-    // Immediately populate from cache if available
-    if (cachedData) {
-      try {
-        const parsed = JSON.parse(cachedData);
-        setPrsByType(prev => ({ ...prev, [type]: parsed }));
-        setLoadedTypes(prev => new Set(prev).add(type));
-      } catch {
-        // invalid cache, will fetch fresh
-      }
-    }
-
-    // Fetch fresh data in background
-    try {
-      const query = buildGraphQLQuery(SEARCH_QUERIES[type]);
-      const response = await fetch("/api/github", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ query }),
-      });
-
-      const data = (await response.json()) as GitHubSearchResponse;
-      if (data.data?.search?.edges) {
-        const fetchedPRs = data.data.search.edges
-          .flatMap((edge) => (edge?.node ? [edge.node] : []))
-          .filter((pr: PR) => !(pr.title === "Main" && pr.repository.nameWithOwner === "Ashutoshx7/flexprice-storybook"));
-        fetchedPRs.sort((a: PR, b: PR) => {
-          const dateA = new Date(b.mergedAt || b.closedAt || b.createdAt).getTime();
-          const dateB = new Date(a.mergedAt || a.closedAt || a.createdAt).getTime();
-          return dateA - dateB;
-        });
-        setPrsByType(prev => ({ ...prev, [type]: fetchedPRs }));
-        setLoadedTypes(prev => new Set(prev).add(type));
-        if (typeof window !== 'undefined') {
-          localStorage.setItem(cacheKey, JSON.stringify(fetchedPRs));
-        }
-      } else {
-        if (data.message === "Bad credentials" || data.error) {
-          console.warn("GitHub API: Invalid or missing GITHUB_TOKEN credentials. Fallback to cached/offline timeline state.");
-        } else {
-          console.error("GraphQL response missing expected data structure", data);
-        }
-        // Even on error, mark as loaded so we don't show spinner forever
-        setLoadedTypes(prev => new Set(prev).add(type));
-      }
-    } catch (error) {
-      console.error("Failed to fetch PRs:", error);
-      setLoadedTypes(prev => new Set(prev).add(type));
-    }
-  }, []);
-
-  // Prefetch ALL filter types on mount
   useEffect(() => {
-    if (fetchedRef.current) return;
-    fetchedRef.current = true;
-
-    // Fetch merged first (visible by default), then others in parallel
-    fetchPRsForType("merged");
-    fetchPRsForType("open");
-    fetchPRsForType("closed");
-  }, [fetchPRsForType]);
+    fetch("/api/pull-requests")
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`${res.status}`))))
+      .then((data: { prs: PR[] | null }) => setPrs(data.prs ?? "error"))
+      .catch(() => setPrs("error"));
+  }, []);
 
   // Smooth tab switching with a brief crossfade
   const handleFilterChange = useCallback((type: FilterType) => {
@@ -158,8 +48,7 @@ export function OpenSourceContributions({ isFullPage = false }: { isFullPage?: b
     });
   }, [filterType]);
 
-  const currentPrs = prsByType[filterType];
-  const isLoaded = loadedTypes.has(filterType);
+  const currentPrs = Array.isArray(prs) ? prs.filter((pr) => pr.state === filterType) : [];
 
   return (
     <div className="w-full flex flex-col">
@@ -167,7 +56,7 @@ export function OpenSourceContributions({ isFullPage = false }: { isFullPage?: b
         <h2 className="text-[18px] font-bold text-zinc-900 dark:text-zinc-100 tracking-tight">Open Source Contributions</h2>
 
         {/* Toggle */}
-        <div className="flex items-center gap-2 relative z-20 group mr-[8px]">
+        <div className="flex shrink-0 self-start sm:self-auto items-center gap-2 relative z-20 group ml-[5px] sm:ml-0 mr-[8px]">
           <div className="absolute -inset-[5px] border border-black/5 dark:border-white/5 rounded-[11px] pointer-events-none transition-colors duration-300 group-hover:border-black/10 dark:group-hover:border-white/10" />
           <div className="relative grid grid-cols-3 p-1 bg-zinc-50 dark:bg-[#09090b] rounded-[6px] border border-black/5 dark:border-white/5 shadow-sm shadow-black/20 dark:shadow-lg dark:shadow-black/80 w-fit select-none">
             {/* Sliding Pill Background */}
@@ -208,8 +97,8 @@ export function OpenSourceContributions({ isFullPage = false }: { isFullPage?: b
             transform: isTransitioning ? 'translateY(4px)' : 'translateY(0)',
           }}
         >
-          {!isLoaded && currentPrs.length === 0 ? (
-            /* Skeleton loading — only shows on truly first load with no cache */
+          {prs === null ? (
+            /* Skeleton loading */
             <div className="flex flex-col">
               {Array.from({ length: initialCount }).map((_, idx) => (
                 <div key={idx} className="relative flex flex-col gap-1.5 py-4 px-4 -mx-4">
@@ -234,7 +123,7 @@ export function OpenSourceContributions({ isFullPage = false }: { isFullPage?: b
             </div>
           ) : currentPrs.length > 0 ? (
             <div className="flex flex-col">
-              {currentPrs.slice(0, isFullPage ? currentPrs.length : initialCount).filter(pr => !closedPRIds.has(pr.id)).map((pr, idx, arr) => {
+              {currentPrs.slice(0, isFullPage ? currentPrs.length : initialCount).map((pr, idx, arr) => {
                 const isLast = idx === arr.length - 1;
                 return (
                   <a
@@ -254,9 +143,9 @@ export function OpenSourceContributions({ isFullPage = false }: { isFullPage?: b
                       />
                     )}
                     <div className="flex items-center gap-2.5 relative z-20 min-w-0">
-                      <div className={`w-2 h-2 rounded-full shrink-0 ${pr.state === "MERGED"
+                      <div className={`w-2 h-2 rounded-full shrink-0 ${pr.state === "merged"
                         ? "bg-purple-500 shadow-[0_0_8px_rgba(168,85,247,0.4)]"
-                        : pr.state === "OPEN"
+                        : pr.state === "open"
                           ? "bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.4)]"
                           : "bg-rose-500 shadow-[0_0_8px_rgba(244,63,94,0.4)]"
                         }`}></div>
@@ -265,7 +154,7 @@ export function OpenSourceContributions({ isFullPage = false }: { isFullPage?: b
                       </h3>
                     </div>
                     <p className="text-[12px] text-zinc-500 dark:text-zinc-400 ml-4.5 pl-0.5 relative z-20">
-                      {pr.repository.nameWithOwner}
+                      {pr.repo}
                     </p>
                   </a>
                 )
@@ -288,7 +177,16 @@ export function OpenSourceContributions({ isFullPage = false }: { isFullPage?: b
             </div>
           ) : (
             <div className="flex justify-center py-4 text-center text-[13px] text-zinc-500">
-              No pull requests found. <span className="ml-1 text-zinc-400">(Add GITHUB_TOKEN in Vercel and redeploy)</span>
+              {prs === "error" ? (
+                <p>
+                  Couldn&apos;t load pull requests right now.{" "}
+                  <a href={GITHUB_PRS_URL} target="_blank" rel="noopener noreferrer" className="font-medium text-zinc-700 underline underline-offset-2 dark:text-zinc-300">
+                    See them on GitHub
+                  </a>
+                </p>
+              ) : (
+                <p>No {filterType} pull requests.</p>
+              )}
             </div>
           )}
         </div>

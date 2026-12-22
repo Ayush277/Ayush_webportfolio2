@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { Trophy, Users, FileText, Code2, Briefcase, Globe, GitPullRequest } from "lucide-react";
 
 type Item = {
@@ -9,6 +10,7 @@ type Item = {
   description: string;
   tags: string[];
   href?: string;
+  pageLink?: { label: string; href: string };
 };
 
 const items: Item[] = [
@@ -26,6 +28,7 @@ const items: Item[] = [
       "Awarded a Clipy Open-Source Contributor certificate for 7 merged pull requests to clipy-recorder/clipy (desktop fixes, Nov 2026). Two fixes merged into Mozark's Optics test-automation framework, with more in review, and 6 pull requests open on NocoDB.",
     tags: ["Clipy · 7 merged PRs", "Mozark Optics · 2 merged", "NocoDB · 6 open", "Credential CLIPY-OSS-613"],
     href: "https://clipy.online/contributors/Ayush277",
+    pageLink: { label: "Pull requests →", href: "/pull-requests" },
   },
   {
     icon: Code2,
@@ -109,10 +112,18 @@ export function LeadershipList() {
                       href={item.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="ml-2 text-[12px] font-medium text-zinc-500 underline-offset-2 hover:text-zinc-900 hover:underline dark:text-zinc-400 dark:hover:text-zinc-100"
+                      className="ml-2 inline-block whitespace-nowrap text-[12px] font-medium text-zinc-500 underline-offset-2 hover:text-zinc-900 hover:underline dark:text-zinc-400 dark:hover:text-zinc-100"
                     >
                       Certificate ↗
                     </a>
+                  )}
+                  {item.pageLink && (
+                    <Link
+                      href={item.pageLink.href}
+                      className="ml-2 inline-block whitespace-nowrap text-[12px] font-medium text-zinc-500 underline-offset-2 hover:text-zinc-900 hover:underline dark:text-zinc-400 dark:hover:text-zinc-100"
+                    >
+                      {item.pageLink.label}
+                    </Link>
                   )}
                 </h3>
                 <p className="text-[13px] text-zinc-500 dark:text-zinc-400 leading-relaxed">
