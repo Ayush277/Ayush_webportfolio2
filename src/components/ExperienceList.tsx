@@ -28,8 +28,8 @@ const experiences: ExperienceData[] = [
     imageFit: "contain",
     imageZoom: 0.78,
     description: `
-      Backend: Engineered backend services and REST APIs to process and analyze 100K+ records in a single workflow across 3 business use cases
-      Automation: Automated processing for use cases including loan delinquency risk analysis, reducing manual retrieval and analysis effort by about 82–85%
+      Backend: Engineered backend services and REST APIs that processed 3M+ records across 3 business use cases
+      Automation: Automated processing for use cases including loan delinquency risk analysis, cutting processing errors by 95%
       ML Pipelines: Developed data validation, feature transformation and ML inference pipelines connecting backend services with models and external APIs
       Reliability: Implemented API endpoints, batch pipelines, health checks and automated verification, and debugged across application, data, inference and deployment layers
       DevOps: Containerized services with Docker and automated CI/CD using GitHub Actions with build and model-validation checks
@@ -37,9 +37,9 @@ const experiences: ExperienceData[] = [
     `,
     tech: ["Python", "REST APIs", "Docker", "GitHub Actions", "CI/CD", "Machine Learning", "Pandas", "NumPy"],
     metrics: [
-      { label: "Records", value: "100K+" },
+      { label: "Records", value: "3M+" },
       { label: "Use Cases", value: "3" },
-      { label: "Effort Saved", value: "82–85%" },
+      { label: "Fewer Errors", value: "95%" },
       { label: "Team", value: "4" },
     ],
   },

@@ -17,7 +17,7 @@ export const blogsData: Blog[] = [
     isExternal: true,
   },
   {
-    title: "From 78% to 97%: Lessons from Modeling 100K+ Real Business Records",
+    title: "From 78% to 97%: Lessons from Modeling 3M+ Real Business Records",
     date: "Aug 2025",
     claps: 96,
     tags: ["Machine Learning", "Feature Engineering"],

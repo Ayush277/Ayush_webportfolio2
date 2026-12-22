@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
 const stats = [
-  { value: "100K+", label: "Records" },
+  { value: "3M+", label: "Records" },
   { value: "3", label: "Business Use Cases" },
   { value: "350+", label: "DSA Problems" },
   { value: "1600", label: "LeetCode Rating" },
