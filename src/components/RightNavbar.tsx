@@ -20,7 +20,7 @@ export function RightNavbar() {
       { rootMargin: "-20% 0px -60% 0px", threshold: 0.1 }
     );
 
-    const sections = ["experience", "projects", "leetcode", "skills", "achievements", "education"];
+    const sections = ["experience", "projects", "leetcode", "skills", "opensource", "achievements", "education"];
     sections.forEach((id) => {
       const element = document.getElementById(id);
       if (element) observer.observe(element);
@@ -34,6 +34,7 @@ export function RightNavbar() {
     { name: "Projects", href: "#projects" },
     { name: "LeetCode", href: "#leetcode" },
     { name: "Skills", href: "#skills" },
+    { name: "Open Source", href: "#opensource" },
     { name: "Achievements", href: "#achievements" },
     { name: "Education", href: "#education" },
   ];
