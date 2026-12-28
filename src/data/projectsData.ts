@@ -125,11 +125,11 @@ export const projectsData: Project[] = [
   {
     slug: "crate",
     title: "Crate",
-    imageTitle: "All Your Files in One App, in Tabs",
+    imageTitle: "Can't Open the File They Sent You? Open It Here, Free",
     src: "/projects/crate-site.png",
     video: "",
     summary: "Open and edit Excel, Word, PDF and PowerPoint files in one app, each in its own tab, in the browser or on a Mac. Free, and files stay on your device.",
-    description: "Open and edit Excel, Word, PDF, PowerPoint and data files in one app, each in its own tab. It has 16 everyday tools, phone-to-computer transfer, file collection by link, sync through your own Google Drive, and names files from what is inside them. The Mac app adds a menu bar panel, desktop widgets and Finder actions. Free, works offline, and your files stay on your device unless you choose to send them.",
+    description: "Open and edit Excel, Word, PDF, PowerPoint and data files in one app, each in its own tab. It has 18 everyday tools, eleven styles, phone-to-computer transfer, file collection by link and sync through your own Google Drive, and it names and sorts files from what is inside them. The Mac app adds a menu bar panel, desktop widgets and Finder actions. Free, works offline, and your files stay on your device unless you choose to send them.",
     tech: ["next", "ts", "react", "tauri", "sqlite", "tailwind"],
     github: "https://github.com/Ayush277/crate",
     live: "https://cratefiles.vercel.app",

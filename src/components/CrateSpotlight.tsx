@@ -16,10 +16,10 @@ export function CrateSpotlight() {
       <img src="/crate-icon.svg" alt="" width={44} height={44} className="size-11 shrink-0" />
       <span className="min-w-0 flex-1">
         <span className="block text-[13px] font-semibold text-zinc-900 dark:text-zinc-100">
-          Crate: all your files in one app
+          Can&apos;t open the file they sent you? Open it in Crate
         </span>
         <span className="block text-[12px] text-zinc-500 dark:text-zinc-400">
-          Free · in your browser or as a Mac app · files stay on your device
+          Free · all your files in one app, in your browser or on a Mac
         </span>
       </span>
       <span className="flex shrink-0 items-center gap-1 rounded-[6px] bg-[#2747D9] px-2.5 py-1.5 text-[12px] font-medium text-white transition-colors group-hover:bg-[#3D5CFF]">
