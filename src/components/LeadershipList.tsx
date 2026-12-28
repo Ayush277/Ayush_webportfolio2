@@ -25,7 +25,7 @@ const items: Item[] = [
     icon: GitPullRequest,
     title: "Open-Source Contributor · Clipy, Mozark Optics, Plunk",
     description:
-      "Awarded a Clipy Open-Source Contributor certificate for 7 merged pull requests to clipy-recorder/clipy (desktop fixes, Nov 2026). Two fixes merged into Mozark's Optics test-automation framework, one into Plunk and one into Chakra UI's Zag, with more under review in 20 other projects.",
+      "Awarded a Clipy Open-Source Contributor certificate for 7 merged pull requests to clipy-recorder/clipy (desktop fixes, Nov 2026). Two fixes merged into Mozark's Optics test-automation framework, and one each into Mongoose, Plunk and Chakra UI's Zag, with more under review in 19 other projects.",
     tags: ["Clipy · 7 merged PRs", "Mozark Optics · 2 merged", "Plunk · 1 merged", "Credential CLIPY-OSS-613"],
     href: "https://clipy.online/contributors/Ayush277",
     pageLink: { label: "Pull requests →", href: "/pull-requests" },
