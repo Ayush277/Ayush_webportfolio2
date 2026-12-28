@@ -31,12 +31,12 @@ export function RightNavbar() {
 
   const links = [
     { name: "Experience", href: "#experience" },
+    { name: "Education", href: "#education" },
     { name: "Projects", href: "#projects" },
     { name: "LeetCode", href: "#leetcode" },
     { name: "Skills", href: "#skills" },
     { name: "Open Source", href: "#opensource" },
     { name: "Achievements", href: "#achievements" },
-    { name: "Education", href: "#education" },
   ];
 
   const activeIndex = links.findIndex((link) => link.href.slice(1) === activeSection);

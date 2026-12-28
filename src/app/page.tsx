@@ -308,8 +308,79 @@ export default function Home() {
           </div>
         </div>
 
+        {/* Education */}
+        <div id="education" className="mt-6 flex flex-col relative z-10 scroll-mt-24">
+          {/* Top full-width line */}
+          <div
+            className="absolute top-0 left-[-100vw] right-[-100vw] h-0 border-t border-black/30 dark:border-white/[0.15] pointer-events-none"
+            style={{
+              maskImage: 'repeating-linear-gradient(to right, black 0, black 1px, transparent 1px, transparent 6px)',
+              WebkitMaskImage: 'repeating-linear-gradient(to right, black 0, black 1px, transparent 1px, transparent 6px)'
+            }}
+          />
+          <div className="absolute top-0 -left-4 w-[2px] h-[2px] bg-black/50 dark:bg-white/[0.25] -translate-x-1/2 -translate-y-1/2 pointer-events-none z-20" />
+          <div className="absolute top-0 -right-4 w-[2px] h-[2px] bg-black/50 dark:bg-white/[0.25] translate-x-1/2 -translate-y-1/2 pointer-events-none z-20" />
+
+          <div className="py-2 relative mt-1">
+            <h2 className="text-[18px] font-bold text-zinc-900 dark:text-zinc-100 tracking-tight">Education</h2>
+
+            {/* Horizontal line below heading */}
+            <div className="absolute bottom-0 left-[-100vw] right-[-100vw] h-0 border-b border-black/30 dark:border-white/[0.15] pointer-events-none" style={{ maskImage: 'repeating-linear-gradient(to right, black 0, black 1px, transparent 1px, transparent 6px)', WebkitMaskImage: 'repeating-linear-gradient(to right, black 0, black 1px, transparent 1px, transparent 6px)' }} />
+            {/* Intersections */}
+            <div className="absolute bottom-0 -left-4 w-[2px] h-[2px] bg-black/50 dark:bg-white/[0.25] -translate-x-1/2 translate-y-1/2 pointer-events-none z-20" />
+            <div className="absolute bottom-0 -right-4 w-[2px] h-[2px] bg-black/50 dark:bg-white/[0.25] translate-x-1/2 translate-y-1/2 pointer-events-none z-20" />
+          </div>
+
+          <div className="py-4">
+            <div className="flex flex-col gap-0.5">
+              <h3 className="text-[14px] md:text-[15px] font-bold text-zinc-900 dark:text-zinc-100">
+                SRM Institute of Science and Technology
+              </h3>
+              <p className="text-[13px] text-zinc-500 dark:text-zinc-400">
+                Bachelor of Technology in Computer Science and Engineering
+              </p>
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1 text-[13px] text-zinc-500 dark:text-zinc-400">
+                <span>Jul 2023 – 2027</span>
+                <span className="text-zinc-300 dark:text-zinc-700">·</span>
+                <span>CGPA: 9.01 / 10</span>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-2 mt-3">
+              {[
+                "Data Structures & Algorithms",
+                "Database Management Systems",
+                "Computer Networks",
+                "Operating Systems",
+                "Object-Oriented Programming",
+                "Software Engineering",
+                "Computer Architecture",
+                "Cloud Computing",
+              ].map((course) => (
+                <span
+                  key={course}
+                  className="px-2 py-0.5 rounded-[4px] border border-black/30 dark:border-white/[0.15] text-[11px] text-zinc-600 dark:text-zinc-400 bg-white/50 dark:bg-black/20"
+                >
+                  {course}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+
         {/* Projects */}
-        <div id="projects" className="mt-0 flex flex-col relative z-10 scroll-mt-24">
+        <div id="projects" className="mt-6 flex flex-col relative z-10 scroll-mt-24">
+          {/* Top full-width line */}
+          <div
+            className="absolute top-0 left-[-100vw] right-[-100vw] h-0 border-t border-black/30 dark:border-white/[0.15] pointer-events-none"
+            style={{
+              maskImage: 'repeating-linear-gradient(to right, black 0, black 1px, transparent 1px, transparent 6px)',
+              WebkitMaskImage: 'repeating-linear-gradient(to right, black 0, black 1px, transparent 1px, transparent 6px)'
+            }}
+          />
+          <div className="absolute top-0 -left-4 w-[2px] h-[2px] bg-black/50 dark:bg-white/[0.25] -translate-x-1/2 -translate-y-1/2 pointer-events-none z-20" />
+          <div className="absolute top-0 -right-4 w-[2px] h-[2px] bg-black/50 dark:bg-white/[0.25] translate-x-1/2 -translate-y-1/2 pointer-events-none z-20" />
+
           <div className="py-2 relative mt-1">
             <h2 className="text-[18px] font-bold text-zinc-900 dark:text-zinc-100 tracking-tight">Projects</h2>
 
@@ -479,66 +550,6 @@ export default function Home() {
                 </svg>
               </div>
             </Link>
-          </div>
-        </div>
-
-        {/* Education */}
-        <div id="education" className="mt-6 flex flex-col relative z-10 scroll-mt-24">
-          {/* Top full-width line */}
-          <div
-            className="absolute top-0 left-[-100vw] right-[-100vw] h-0 border-t border-black/30 dark:border-white/[0.15] pointer-events-none"
-            style={{
-              maskImage: 'repeating-linear-gradient(to right, black 0, black 1px, transparent 1px, transparent 6px)',
-              WebkitMaskImage: 'repeating-linear-gradient(to right, black 0, black 1px, transparent 1px, transparent 6px)'
-            }}
-          />
-          <div className="absolute top-0 -left-4 w-[2px] h-[2px] bg-black/50 dark:bg-white/[0.25] -translate-x-1/2 -translate-y-1/2 pointer-events-none z-20" />
-          <div className="absolute top-0 -right-4 w-[2px] h-[2px] bg-black/50 dark:bg-white/[0.25] translate-x-1/2 -translate-y-1/2 pointer-events-none z-20" />
-
-          <div className="py-2 relative mt-1">
-            <h2 className="text-[18px] font-bold text-zinc-900 dark:text-zinc-100 tracking-tight">Education</h2>
-
-            {/* Horizontal line below heading */}
-            <div className="absolute bottom-0 left-[-100vw] right-[-100vw] h-0 border-b border-black/30 dark:border-white/[0.15] pointer-events-none" style={{ maskImage: 'repeating-linear-gradient(to right, black 0, black 1px, transparent 1px, transparent 6px)', WebkitMaskImage: 'repeating-linear-gradient(to right, black 0, black 1px, transparent 1px, transparent 6px)' }} />
-            {/* Intersections */}
-            <div className="absolute bottom-0 -left-4 w-[2px] h-[2px] bg-black/50 dark:bg-white/[0.25] -translate-x-1/2 translate-y-1/2 pointer-events-none z-20" />
-            <div className="absolute bottom-0 -right-4 w-[2px] h-[2px] bg-black/50 dark:bg-white/[0.25] translate-x-1/2 translate-y-1/2 pointer-events-none z-20" />
-          </div>
-
-          <div className="py-4">
-            <div className="flex flex-col gap-0.5">
-              <h3 className="text-[14px] md:text-[15px] font-bold text-zinc-900 dark:text-zinc-100">
-                SRM Institute of Science and Technology
-              </h3>
-              <p className="text-[13px] text-zinc-500 dark:text-zinc-400">
-                Bachelor of Technology in Computer Science and Engineering
-              </p>
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1 text-[13px] text-zinc-500 dark:text-zinc-400">
-                <span>Jul 2023 – 2027</span>
-                <span className="text-zinc-300 dark:text-zinc-700">·</span>
-                <span>CGPA: 9.01 / 10</span>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap gap-2 mt-3">
-              {[
-                "Data Structures & Algorithms",
-                "Database Management Systems",
-                "Computer Networks",
-                "Operating Systems",
-                "Object-Oriented Programming",
-                "Software Engineering",
-                "Computer Architecture",
-                "Cloud Computing",
-              ].map((course) => (
-                <span
-                  key={course}
-                  className="px-2 py-0.5 rounded-[4px] border border-black/30 dark:border-white/[0.15] text-[11px] text-zinc-600 dark:text-zinc-400 bg-white/50 dark:bg-black/20"
-                >
-                  {course}
-                </span>
-              ))}
-            </div>
           </div>
         </div>
 
