@@ -4,4 +4,4 @@
 // "off"       remove everything
 export type HolidayMode = "auto" | "christmas" | "newyear" | "off";
 
-export const HOLIDAY_THEME: HolidayMode = "auto";
+export const HOLIDAY_THEME: HolidayMode = "off";

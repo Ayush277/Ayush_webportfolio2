@@ -6,7 +6,6 @@ import { ExperienceList } from "@/components/ExperienceList";
 import { LeetCodeActivity } from "@/components/LeetCodeActivity";
 import { LeadershipList } from "@/components/LeadershipList";
 import { OpenSourceLogos } from "@/components/OpenSourceLogos";
-import { ConnectWithMe } from "@/components/ConnectWithMe";
 import { FooterBackground } from "@/components/FooterBackground";
 import { RightNavbar } from "@/components/RightNavbar";
 import { CommandMenu } from "@/components/command-menu";
@@ -515,7 +514,7 @@ export default function Home() {
                 Bachelor of Technology in Computer Science and Engineering
               </p>
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1 text-[13px] text-zinc-500 dark:text-zinc-400">
-                <span>Jul 2023 – Apr 2027</span>
+                <span>Jul 2023 – 2027</span>
                 <span className="text-zinc-300 dark:text-zinc-700">·</span>
                 <span>CGPA: 9.01 / 10</span>
               </div>
@@ -541,36 +540,6 @@ export default function Home() {
               ))}
             </div>
           </div>
-        </div>
-
-        {/* Minimal Quote Section */}
-        <div className="mt-12 flex flex-col items-center justify-center relative py-12">
-          <div className="max-w-[480px] w-full flex flex-col items-center">
-            <h3 className="text-[16px] font-medium text-center leading-relaxed text-zinc-500 dark:text-zinc-400 mb-6 italic">
-              &quot;Do so much work that it would be unreasonable<br className="hidden md:block" /> for you to not be successful.&quot;
-            </h3>
-
-            <div className="flex items-center gap-3 text-[10px] font-medium tracking-[0.2em] text-zinc-400 dark:text-zinc-600 uppercase">
-              <div className="w-4 h-[1px] bg-zinc-200 dark:bg-zinc-800" />
-              ALEX HORMOZI
-              <div className="w-4 h-[1px] bg-zinc-200 dark:bg-zinc-800" />
-            </div>
-          </div>
-        </div>
-
-        {/* Connect with me — animated socials */}
-        <div id="connect" className="relative scroll-mt-24">
-          {/* Top full-width dashed line */}
-          <div
-            className="absolute top-0 left-[-100vw] right-[-100vw] h-0 border-t border-black/30 dark:border-white/[0.15] pointer-events-none"
-            style={{
-              maskImage: 'repeating-linear-gradient(to right, black 0, black 1px, transparent 1px, transparent 6px)',
-              WebkitMaskImage: 'repeating-linear-gradient(to right, black 0, black 1px, transparent 1px, transparent 6px)'
-            }}
-          />
-          <div className="absolute top-0 -left-4 w-[2px] h-[2px] bg-black/50 dark:bg-white/[0.25] -translate-x-1/2 -translate-y-1/2 pointer-events-none z-20" />
-          <div className="absolute top-0 -right-4 w-[2px] h-[2px] bg-black/50 dark:bg-white/[0.25] translate-x-1/2 -translate-y-1/2 pointer-events-none z-20" />
-          <ConnectWithMe />
         </div>
 
         {/* Fading Grid Filler */}
