@@ -65,14 +65,12 @@ export const ProjectCard = ({
         </div>
 
         {project.video && (
-          <motion.div
-            className="absolute inset-0 z-40 flex items-center justify-center pointer-events-none group-hover:pointer-events-auto"
-            variants={{ rest: { scale: 0.5, opacity: 0 }, hover: { scale: 1, opacity: 1 } }}
-            transition={{ type: "spring", stiffness: 300, damping: 20, delay: 0.05 }}
-          >
+          <div className="absolute inset-0 z-40 flex scale-75 items-center justify-center opacity-0 transition duration-200 pointer-events-none group-hover:scale-100 group-hover:opacity-100">
             <div 
-              className="h-10 w-10 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center shadow-lg cursor-pointer hover:scale-110 active:scale-95 transition-transform duration-200 border border-white/50"
+              className="pointer-events-none h-10 w-10 group-hover:pointer-events-auto bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center shadow-lg cursor-pointer hover:scale-110 active:scale-95 transition-transform duration-200 border border-white/50"
               onClick={(e) => {
+                // The whole card is a link: only the play button opens the video.
+                e.preventDefault();
                 e.stopPropagation();
                 if (project.video) setActiveVideo(project.video);
               }}
@@ -81,7 +79,7 @@ export const ProjectCard = ({
                 <path d="M5.25 5.653v12.694c0 .856.926 1.39 1.668.958l11.1-6.347a1.125 1.125 0 000-1.916L6.918 4.695c-.742-.432-1.668.102-1.668.958z" />
               </svg>
             </div>
-          </motion.div>
+          </div>
         )}
 
         {/* Floating screenshot sitting directly at the bottom of the outer wrapper */}
