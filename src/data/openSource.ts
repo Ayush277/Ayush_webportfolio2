@@ -7,6 +7,8 @@ export type OpenSourceProject = {
   logo: string;
   merged: number;
   open: number;
+  // A fix that landed in a maintainer's own pull request, with Ayush as co-author.
+  coAuthoredIn?: string;
 };
 
 export const openSourceProjects: OpenSourceProject[] = [
@@ -15,11 +17,18 @@ export const openSourceProjects: OpenSourceProject[] = [
   { name: "Mongoose", repo: "Automattic/mongoose", logo: "/oss/mongoose.png", merged: 1, open: 1 },
   { name: "Plunk", repo: "useplunk/plunk", logo: "/oss/plunk.png", merged: 1, open: 0 },
   { name: "Zag", repo: "chakra-ui/zag", logo: "/oss/chakra-ui.png", merged: 1, open: 0 },
+  {
+    name: "MikroORM",
+    repo: "mikro-orm/mikro-orm",
+    logo: "/oss/mikro-orm.png",
+    merged: 1,
+    open: 0,
+    coAuthoredIn: "https://github.com/mikro-orm/mikro-orm/pull/9062",
+  },
   { name: "NocoDB", repo: "nocodb/nocodb", logo: "/oss/nocodb.png", merged: 0, open: 6 },
   { name: "React Flow", repo: "xyflow/xyflow", logo: "/oss/xyflow.png", merged: 0, open: 2 },
   { name: "Slate", repo: "ianstormtaylor/slate", logo: "/oss/slate.png", merged: 0, open: 2 },
   { name: "Sequelize", repo: "sequelize/sequelize", logo: "/oss/sequelize.png", merged: 0, open: 2 },
-  { name: "MikroORM", repo: "mikro-orm/mikro-orm", logo: "/oss/mikro-orm.png", merged: 0, open: 2 },
   { name: "Lingui", repo: "lingui/js-lingui", logo: "/oss/lingui.png", merged: 0, open: 3 },
   { name: "SigNoz", repo: "SigNoz/signoz", logo: "/oss/signoz.png", merged: 0, open: 1 },
   { name: "Plane", repo: "makeplane/plane", logo: "/oss/plane.png", merged: 0, open: 1 },

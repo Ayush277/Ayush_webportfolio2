@@ -11,7 +11,7 @@ function withLiveCounts(prs: PR[]): OpenSourceProject[] {
     const own = prs.filter((pr) => pr.repo.toLowerCase() === project.repo.toLowerCase());
     return {
       ...project,
-      merged: own.filter((pr) => pr.state === "merged").length,
+      merged: own.filter((pr) => pr.state === "merged").length + (project.coAuthoredIn ? 1 : 0),
       open: own.filter((pr) => pr.state === "open").length,
     };
   });
@@ -33,7 +33,7 @@ function LogoGroup({ title, state, projects }: { title: string; state: "merged" 
         {projects.map((project) => (
           <li key={project.repo}>
             <a
-              href={pullRequestsUrl(project.repo, state)}
+              href={(state === "merged" && project.coAuthoredIn) || pullRequestsUrl(project.repo, state)}
               target="_blank"
               rel="noopener noreferrer"
               className="group flex flex-col items-center gap-1.5 text-center"
